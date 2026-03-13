@@ -13,7 +13,6 @@ export default function SplashScreen() {
     const [textVisible, setTextVisible] = useState(false);
     const [curtainsOpen, setCurtainsOpen] = useState(false);
     const [pctFaded, setPctFaded] = useState(false);
-    const [isHydrated, setIsHydrated] = useState(false);
     const [hidden, setHidden] = useState(false);
     const hasRun = useRef(false);
     const pctValueRef = useRef({ value: 0 });
@@ -21,16 +20,6 @@ export default function SplashScreen() {
     const pathname = usePathname();
 
     useEffect(() => {
-        const hydrationTimeout = window.setTimeout(() => setIsHydrated(true), 0);
-
-        return () => {
-            window.clearTimeout(hydrationTimeout);
-        };
-    }, []);
-
-    useEffect(() => {
-        if (!isHydrated) return;
-
         pctTweenRef.current?.kill();
         pctTweenRef.current = gsap.to(pctValueRef.current, {
             value: pctTarget,
@@ -44,10 +33,9 @@ export default function SplashScreen() {
         return () => {
             pctTweenRef.current?.kill();
         };
-    }, [isHydrated, pctTarget]);
+    }, [pctTarget]);
 
     useEffect(() => {
-        if (!isHydrated) return;
         if (hasRun.current) return;
         hasRun.current = true;
 
@@ -89,7 +77,8 @@ export default function SplashScreen() {
                 setCurtainsOpen(true);
                 setPctFaded(true);
             }, 2400));
-            timeouts.push(window.setTimeout(() => setHidden(true), 3600));
+            // 2400ms start + 1200ms curtain duration + 400ms buffer = 4000ms
+            timeouts.push(window.setTimeout(() => setHidden(true), 4000));
         };
 
         const updateProgress = () => {
@@ -142,18 +131,16 @@ export default function SplashScreen() {
             document.removeEventListener('readystatechange', handleReadyStateChange);
             window.removeEventListener(HERO_VIDEO_READY_EVENT, handleHeroVideoReady as EventListener);
         };
-    }, [isHydrated, pathname]);
-
-    if (!isHydrated) return null;
+    }, [pathname]);
 
     return (
         <AnimatePresence>
             {!hidden && (
                 <motion.div
                     className={styles.splashContainer}
-                    initial={{ opacity: 0 }}
+                    initial={{ opacity: 1 }}
                     animate={{ opacity: 1 }}
-                    exit={{ opacity: 0, transition: { duration: 0.35, ease: 'easeInOut' } }}
+                    exit={{ opacity: 1 }}
                 >
                     {/* Left curtain */}
                     <motion.div
