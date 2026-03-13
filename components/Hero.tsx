@@ -435,14 +435,9 @@ export default function Hero() {
                 {modelsData.map((model, i) => {
                     const shouldAttachVideo = activeIndex === null || priorityVideoIndices.has(i);
                     const videoSrc = i % 2 === 0 ? '/showcase1.mp4' : '/showcase2.mp4';
-                    const videoPreload = activeIndex === null
-                        ? i === (hoveredIndex ?? defaultFocusIndex)
-                            ? 'auto'
-                            : 'metadata'
-                        : i === activeIndex
-                            ? 'auto'
-                            : 'metadata';
-
+                    // All priority videos get preload=auto — only 2 unique src files so
+                    // the browser coalesces duplicate requests and serves from cache.
+                    const videoPreload = 'auto';
                     // Default Desktop Values
                     let mLeft = '50%';
                     let mTop = '25%';
