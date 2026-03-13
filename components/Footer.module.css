@@ -1,0 +1,227 @@
+/* =================================================
+   Footer — matches 8PM reference layout precisely
+================================================= */
+
+.footer {
+    width: 100%;
+    background-color: #f4f4f4;
+    padding: 3rem 1rem 1.5rem;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    color: #000;
+    font-family: var(--font-primary);
+    scroll-snap-align: end;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===================== GRID ROWS ===================== */
+
+/* Upper: 4 columns */
+.upperGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+}
+
+@media (min-width: 640px) {
+    .upperGrid {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+    }
+}
+
+@media (min-width: 768px) {
+    .upperGrid {
+        /* Distribute the 4 columns: 25% | 25% | 35% | 15% (for Instagram on far right) */
+        grid-template-columns: 3fr 3fr 4fr 2fr;
+    }
+}
+
+/* ===================== COLUMNS ===================== */
+
+.col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.colRight {
+    align-items: flex-end;
+}
+
+.colHeading {
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.05em;
+}
+
+.footLink {
+    text-transform: uppercase;
+    color: #000;
+    text-decoration: none;
+    transition: text-decoration 0.15s;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+}
+
+.footLink:hover {
+    text-decoration: underline;
+}
+
+/* ===================== NEWSLETTER ===================== */
+
+.newsletterCol {
+    max-width: 380px;
+}
+
+.newsletterSubtext {
+    font-weight: 500;
+    font-size: 11px;
+    margin-bottom: 1.5rem;
+}
+
+.emailLabel {
+    /* Notice in the new image, 'Email' appears regular cased if there's no input yet */
+    text-transform: capitalize;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.emailInput {
+    width: 100%;
+    background-color: #e5e5e5;
+    padding: 1rem 0.75rem;
+    border: none;
+    outline: none;
+    font-family: var(--font-primary);
+    font-size: 11px;
+    color: #000;
+    border-radius: 0;
+    margin-bottom: 0.5rem;
+}
+
+.privacyNote {
+    font-size: 9px;
+    color: #9ca3af;
+    font-weight: 400;
+    margin-bottom: 1rem;
+}
+
+.subscribeBtn {
+    width: fit-content;
+    background: #000;
+    color: #fff;
+    padding: 0.5rem 1rem;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0em;
+    text-transform: uppercase;
+    font-family: var(--font-primary);
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.subscribeBtn:hover {
+    background: #333;
+}
+
+/* ===================== SPACERS ===================== */
+
+.spacerLg {
+    height: 3rem;
+}
+
+.spacerXl {
+    height: 6rem;
+}
+
+.spacerSm {
+    height: 1.5rem;
+}
+
+/* ===================== BOTTOM ROW ===================== */
+
+.bottomRow {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-start;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+}
+
+@media (min-width: 768px) {
+    .bottomRow {
+        flex-direction: row;
+        /* Matches exactly 3 distinct columns spread out at bottom (company, copyright, vat/tenders) */
+        justify-content: space-between;
+        align-items: center;
+    }
+}
+
+.copyright {
+    color: #000;
+}
+
+.bottomRight {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+/* ===================== PAYMENT ICONS ===================== */
+
+.paymentIcons {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    opacity: 0.8;
+}
+
+.payIcon {
+    width: 2rem;
+    height: 20px;
+    background: #fff;
+    border: 1px solid #d1d5db;
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 6px;
+    font-weight: 700;
+    color: #1e3a5f;
+}
+
+.payIconVisa {
+    font-style: italic;
+    font-size: 8px;
+    color: #1a1f71;
+    letter-spacing: -0.03em;
+}
+
+.payIconMastercard {
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+}
+
+.mastercardRed {
+    width: 10px;
+    height: 10px;
+    background: #eb001b;
+    border-radius: 50%;
+    margin-right: -4px;
+}
+
+.mastercardYellow {
+    width: 10px;
+    height: 10px;
+    background: #f79e1b;
+    border-radius: 50%;
+}

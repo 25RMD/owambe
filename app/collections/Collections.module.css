@@ -1,0 +1,569 @@
+.collectionContainer {
+    width: 100%;
+    position: relative;
+    padding-top: 6rem;
+    min-height: 100vh;
+    /* Removed any potential overflow wrappers if they existed, though none here. The sticky issue might be that it needs a background. Or it's an ancestor issue. Let's explicitly set overflow: visible just in case */
+    overflow: visible;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.flex {
+    display: flex !important;
+}
+
+.bgF7 {
+    background-color: #ffffff;
+}
+
+/* Header section */
+.header {
+    padding: 2rem 1rem;
+}
+
+.headerTitle {
+    font-family: var(--font-serif);
+    font-size: clamp(4rem, 10vw, 6rem);
+    line-height: 1;
+    margin-bottom: 3rem;
+}
+
+.headerLinks {
+    display: flex;
+    gap: 2rem;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.headerLink {
+    cursor: pointer;
+    transition: border-color 0.2s;
+    padding: 0.5rem 1rem;
+    border: 1px solid transparent;
+    border-radius: 0;
+}
+
+.headerLink:hover {
+    border-color: #000;
+}
+
+/* Filter Bar */
+.filterBar {
+    position: sticky;
+    top: 0px;
+    z-index: 30;
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--border-color);
+    border-top: 1px solid var(--border-color);
+    padding: 0.75rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+}
+
+@media (max-width: 640px) {
+    .filterBar {
+        padding: 0.6rem 1rem;
+    }
+}
+
+.filterBtn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.filterBtn:hover {
+    opacity: 0.7;
+}
+
+.filterCenter {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-weight: 500;
+}
+
+@media (max-width: 640px) {
+    .filterCenter {
+        display: none;
+    }
+}
+
+.filterRight {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.gridIcons {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.gridIcon {
+    opacity: 0.4;
+    transition: opacity 0.2s;
+}
+
+.gridIcon:hover,
+.gridIconActive {
+    opacity: 1;
+}
+
+.viewToggles {
+    display: flex;
+    gap: 0.5rem;
+    font-weight: 500;
+}
+
+.viewToggle {
+    color: #9ca3af;
+    transition: color 0.2s;
+    text-decoration: none;
+}
+
+.viewToggle:hover {
+    color: #000;
+}
+
+.viewToggleActive {
+    color: #000;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* Grid */
+.productGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2px;
+    background-color: #ffffff;
+}
+
+@media (min-width: 1024px) {
+    .productGrid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.productCard {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+}
+
+.productImageWrapper {
+    position: relative;
+    background-color: #FAF5F2;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+}
+
+.productImage {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+    transition: transform 0.7s ease-out;
+}
+
+.productCard:hover .productImage {
+    transform: scale(1.05);
+}
+
+.badge {
+    position: absolute;
+    top: 0.75rem;
+    left: 0.75rem;
+    background-color: white;
+    padding: 0.25rem 0.5rem;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    z-index: 10;
+}
+
+.productInfo {
+    padding: 1rem;
+    font-size: 11px;
+    line-height: 1.2;
+    background-color: white;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.productName {
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+    text-transform: uppercase;
+}
+
+.productPrice {
+    color: #4b5563;
+}
+
+/* Detail View */
+.detailView {
+    flex-direction: column;
+    width: 100%;
+    position: relative;
+}
+
+@media (min-width: 1024px) {
+    .detailView {
+        flex-direction: row;
+    }
+}
+
+.imagesStack {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.imagesStack::-webkit-scrollbar {
+    display: none;
+}
+
+.imagesStack {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+@media (min-width: 1024px) {
+    .imagesStack {
+        width: 68%;
+    }
+}
+
+.detailImage {
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+    background-color: #f0f0f0;
+    margin-bottom: 2px;
+}
+
+.infoPanel {
+    width: 100%;
+    padding: 2rem 1rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+@media (min-width: 1024px) {
+    .infoPanel {
+        width: 32%;
+        height: 100vh;
+        position: sticky;
+        top: 60px;
+        /* Offset for global nav if sticky */
+        right: 0;
+        padding: 3rem 1rem;
+        padding-bottom: 2rem;
+        border-left: 1px solid var(--border-color);
+    }
+}
+
+.breadcrumbs {
+    font-size: 11px;
+    color: #6b7280;
+    margin-bottom: 1.5rem;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.breadcrumbLink {
+    cursor: pointer;
+}
+
+.breadcrumbLink:hover {
+    color: #000;
+}
+
+.detailTitle {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: 1.5rem;
+    line-height: 1.1;
+}
+
+.swatchLabel {
+    font-size: 12px;
+    display: block;
+    margin-bottom: 0.75rem;
+}
+
+.swatches {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+.swatchBtn {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 2px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+}
+
+.swatchBtn:hover {
+    border-color: var(--border-color);
+}
+
+.swatchActive {
+    border: 1.5px solid #000;
+    padding: 2px;
+}
+
+.swatchSlash {
+    border: 1px solid var(--border-color);
+    background-color: #2d2c2b;
+}
+
+.swatchSlash::after {
+    content: '';
+    position: absolute;
+    top: -20%;
+    left: 50%;
+    width: 1.5px;
+    height: 140%;
+    background-color: #e5e5e5;
+    transform: rotate(45deg);
+}
+
+.swatchColor {
+    width: 100%;
+    height: 100%;
+    border-radius: 2px;
+}
+
+.actionButtons {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+}
+
+.sizeBtn {
+    flex: 1;
+    border: 1px solid #000;
+    height: 46px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 1rem;
+    font-size: 13px;
+    background: transparent;
+    transition: all 0.2s;
+}
+
+.sizeBtn:hover {
+    background: #000;
+    color: #fff;
+}
+
+.cartBtn {
+    background: #000;
+    color: #fff;
+    padding: 0 2rem;
+    height: 46px;
+    font-size: 13px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    transition: background 0.2s;
+}
+
+.cartBtn:hover {
+    background: #333;
+}
+
+.freeShipping {
+    font-size: 11px;
+    color: #4b5563;
+}
+
+.modelInfo {
+    font-size: 12px;
+    margin-bottom: 2rem;
+    margin-top: 3rem;
+}
+
+@media (min-width: 1024px) {
+    .modelInfo {
+        margin-top: 0;
+    }
+}
+
+.accordions {
+    border-top: 1px solid #000;
+    width: 100%;
+    font-size: 13px;
+}
+
+.accordionItem {
+    border-bottom: 1px solid #000;
+}
+
+.accordionHeader {
+    width: 100%;
+    padding: 1rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 500;
+}
+
+.accordionIcon {
+    transition: transform 0.3s ease;
+}
+
+.accordionIconOpen {
+    transform: rotate(180deg);
+}
+
+.accordionContent {
+    transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+}
+
+.accordionContentOpen {
+    max-height: 500px;
+    opacity: 1;
+}
+
+.accordionText {
+    padding-bottom: 1rem;
+    color: #4b5563;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Modal */
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    pointer-events: none;
+}
+
+.modalOpen {
+    pointer-events: auto;
+}
+
+.modalBackdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.modalOpen .modalBackdrop {
+    opacity: 1;
+}
+
+.modalPanel {
+    position: absolute;
+    right: 0;
+    top: 0;
+    height: 100%;
+    width: 100%;
+    max-width: 450px;
+    background: #ffffff;
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    transform: translateX(100%);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modalOpen .modalPanel {
+    transform: translateX(0);
+}
+
+.modalHeader {
+    padding: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modalHeader h2 {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.closeModalBtn {
+    padding: 0.5rem;
+    margin-right: -0.5rem;
+    cursor: pointer;
+}
+
+.closeModalBtn:hover {
+    opacity: 0.5;
+}
+
+.modalBody {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.modalList {
+    font-size: 13px;
+}
+
+.modalListItem {
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.modalListItem:hover:not(.disabled) {
+    background-color: #f3f4f6;
+}
+
+.modalListItem.disabled {
+    cursor: not-allowed;
+}
+
+.modalListItem.disabled .sizeName {
+    color: #9ca3af;
+    text-decoration: line-through;
+}
+
+.modalListItem.disabled .sizeStatus {
+    color: #9ca3af;
+}
+
+.modalFooter {
+    padding: 1.5rem;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+}

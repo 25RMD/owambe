@@ -1,0 +1,550 @@
+/* Profiles Section — matches reference HTML precisely */
+.profilesRoot {
+    width: 100%;
+    position: relative;
+    padding-bottom: 8rem;
+    background-color: #ffffff;
+    color: #000;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ===================== SECTION 1: HEADER ===================== */
+.profilesHeader {
+    width: 100%;
+    padding: 8rem 1rem 4rem;
+}
+
+@media (min-width: 768px) {
+    .profilesHeader {
+        padding: 8rem 1rem 4rem;
+    }
+}
+
+.profilesHeaderInner {
+    position: relative;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.headerLine {
+    width: 100%;
+    height: 1px;
+    background: #000;
+    margin: 0.25rem 0 0.5rem 0;
+    z-index: 0;
+    transform: scaleX(0);
+    transform-origin: center;
+}
+
+.headerLine.drawLine {
+    animation: scaleLineIn 2.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.headerLine.hideLine {
+    transform: scaleX(0);
+}
+
+@keyframes scaleLineIn {
+    0% {
+        transform: scaleX(0);
+    }
+    100% {
+        transform: scaleX(1);
+    }
+}
+
+.featuredTitle {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 1;
+    margin: 0;
+    overflow: visible;
+    position: relative;
+    z-index: 1;
+}
+
+.featuredTitle span {
+    padding-right: 0.08em;
+}
+
+.profilesTitle {
+    font-family: var(--font-primary);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 0.9;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    text-transform: uppercase;
+    margin: 0;
+    position: relative;
+    z-index: 2;
+}
+
+/* ===================== SECTION 2: GRID ===================== */
+.profilesGrid {
+    width: 100%;
+    padding: 0 1rem 8rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4rem;
+}
+
+@media (min-width: 768px) {
+    .profilesGrid {
+        padding: 0 1rem 8rem;
+        grid-template-columns: 1fr 1.4fr 1fr;
+        gap: 3rem;
+        align-items: start;
+    }
+}
+
+/* Columns */
+.gridColumn,
+.gridColumnCenter {
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+}
+
+@media (min-width: 768px) {
+    .gridColumnCenter {
+        margin-top: -2rem; /* Slight stagger for center column if desired, or keep 0 */
+    }
+}
+
+/* flex flex-col gap-4 */
+.profileCard {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+/* flex justify-between items-end pb-1 */
+.profileCardHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 0.25rem;
+    min-height: 2.5rem; /* Ensure consistent header height */
+    border-bottom: 1px solid transparent; /* Optical alignment spacing */
+}
+
+/* font-black text-xl uppercase tracking-tighter */
+.profileName {
+    font-weight: 800;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    font-family: var(--font-primary);
+    line-height: 1;
+    margin: 0;
+}
+
+@media (min-width: 1024px) {
+    .profileName {
+        font-size: 1.25rem;
+    }
+}
+
+/* micro-stat text-right */
+.profileStat {
+    font-size: 10px;
+    font-family: var(--font-primary);
+    font-weight: 600;
+    text-transform: uppercase;
+    line-height: 1.2;
+    letter-spacing: 0.05em;
+    text-align: right;
+    color: #000;
+}
+
+/* Side profile images — 4:5 portrait ratio */
+.profileImage {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    background-color: #f0f0f0;
+}
+
+/* Featured Center Image — Taller Portrait Ratio */
+.profileImageFeatured {
+    width: 100%;
+    aspect-ratio: 2 / 2.75;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    background-color: #f0f0f0;
+}
+
+/* Image Wrapper for Overlay */
+.imageWrapper {
+    position: relative;
+    width: 100%;
+    cursor: pointer;
+}
+
+.imageWrapper:hover .imageOverlay {
+    opacity: 1;
+}
+
+.imageOverlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.overlayTop {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.overlayLeft,
+.overlayRight {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    font-family: var(--font-primary);
+    line-height: 1.4;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+.overlayRight {
+    text-align: right;
+}
+
+.overlayLeft span,
+.overlayRight span {
+    display: block;
+    transform: translateY(10px);
+    opacity: 0;
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.4s ease;
+}
+
+.imageWrapper:hover .overlayLeft span,
+.imageWrapper:hover .overlayRight span {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.imageWrapper:hover .overlayLeft span:nth-child(1),
+.imageWrapper:hover .overlayRight span:nth-child(1) {
+    transition-delay: 0.1s;
+}
+
+.imageWrapper:hover .overlayLeft span:nth-child(2),
+.imageWrapper:hover .overlayRight span:nth-child(2) {
+    transition-delay: 0.15s;
+}
+
+.castBtn {
+    width: 100%;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    background: transparent;
+    color: #000;
+    border: none;
+    padding: 0.75rem 1rem;
+    font-family: var(--font-primary);
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: color 0.4s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.2s;
+}
+
+.castBtn::before {
+    content: '';
+    position: absolute;
+    top: -1%;
+    left: -1%;
+    width: 102%;
+    height: 102%;
+    background: #fff;
+    z-index: -2;
+}
+
+.castBtn::after {
+    content: '';
+    position: absolute;
+    top: -1%;
+    left: -1%;
+    width: 102%;
+    height: 102%;
+    background: #000;
+    z-index: -1;
+    transform: translateY(-100%);
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.castBtn:hover {
+    color: #fff;
+    transform: scale(1.02);
+}
+
+.castBtn:hover::after {
+    transform: translateY(0);
+}
+
+/* Centered text block: flex justify-center items-center h-full pb-0 text-center */
+.profileTextBlock {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 3rem 1rem;
+    text-align: center;
+}
+
+@media (min-width: 768px) {
+    .profileTextBlock {
+        padding: 5rem 1rem;
+    }
+}
+
+/* font-medium text-[15px] leading-tight max-w-[280px] */
+.profileTextContent {
+    font-family: var(--font-primary);
+    font-weight: 500;
+    font-size: 13px;
+    line-height: 1.4;
+    max-width: 240px;
+    margin: 0 auto;
+    letter-spacing: 0.01em;
+}
+
+/* ===================== SECTION 3: CTA ===================== */
+/* w-full py-32 flex flex-col items-center justify-center text-center px-4 */
+.ctaSection {
+    width: 100%;
+    padding: 4rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+@media (min-width: 768px) {
+    .ctaSection {
+        padding: 8rem 1rem;
+    }
+}
+
+/* text-massive text-[4.5rem] md:text-[10rem] uppercase flex flex-col items-center */
+.ctaTitle {
+    font-family: var(--font-primary);
+    font-weight: 900;
+    letter-spacing: -0.06em;
+    line-height: 0.85;
+    font-size: clamp(2.25rem, 12vw, 4.5rem);
+    text-transform: uppercase;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+@media (min-width: 768px) {
+    .ctaTitle {
+        font-size: 10rem;
+    }
+}
+
+/* max-w-[500px] mt-8 text-[15px] font-medium leading-relaxed */
+.ctaBody {
+    max-width: 500px;
+    margin-top: 2rem;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.6;
+    font-family: var(--font-primary);
+}
+
+/* mt-10 bg-black text-white px-8 py-3 rounded-full text-[13px] font-bold tracking-wide */
+.ctaBtn {
+    margin-top: 2.5rem;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    background: transparent;
+    color: #fff;
+    padding: 0.75rem 2rem;
+    border-radius: 9999px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    border: 1px solid #000;
+    cursor: pointer;
+    font-family: var(--font-primary);
+    transition: color 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.ctaBtn::before {
+    content: '';
+    position: absolute;
+    top: -1%;
+    left: -1%;
+    width: 102%;
+    height: 102%;
+    background: #000;
+    z-index: -2;
+    border-radius: 9999px;
+}
+
+.ctaBtn::after {
+    content: '';
+    position: absolute;
+    top: -1%;
+    left: -1%;
+    width: 102%;
+    height: 102%;
+    background: #fff;
+    z-index: -1;
+    border-radius: 9999px;
+    transform: translateY(100%);
+    transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.ctaBtn:hover {
+    color: #000;
+}
+
+.ctaBtn:hover::after {
+    transform: translateY(0);
+}
+
+/* ===================== SECTION 4: STEPS ===================== */
+/* w-full px-6 md:px-12 pt-12 pb-32 */
+.stepsSection {
+    width: 100%;
+    padding: 3rem 1rem 8rem;
+}
+
+@media (min-width: 768px) {
+    .stepsSection {
+        padding: 3rem 1rem 8rem;
+    }
+}
+
+/* grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 */
+.stepsGrid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+@media (min-width: 768px) {
+    .stepsGrid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 3rem;
+    }
+}
+
+/* bg-white p-10 md:p-14 aspect-square flex flex-col justify-between shadow-sm */
+.stepCard {
+    background: #fff;
+    padding: 2.5rem;
+    /* p-10 */
+    aspect-ratio: 1/1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    margin-top: 0;
+}
+
+@media (min-width: 768px) {
+    .stepCard {
+        padding: 3.5rem;
+        /* md:p-14 */
+    }
+}
+
+/* md:mt-24 = 6rem stagger */
+.stepCardMid {
+    margin-top: 0;
+}
+
+/* md:mt-48 = 12rem stagger */
+.stepCardLow {
+    margin-top: 0;
+}
+
+@media (min-width: 768px) {
+    .stepCardMid {
+        margin-top: 6rem;
+    }
+
+    .stepCardLow {
+        margin-top: 12rem;
+    }
+}
+
+/* font-serif-italic text-5xl md:text-6xl mb-2 */
+.stepNumber {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    font-size: 3rem;
+    /* text-5xl */
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+
+@media (min-width: 768px) {
+    .stepNumber {
+        font-size: 3.75rem;
+        /* text-6xl */
+    }
+}
+
+/*  text-massive text-4xl md:text-[2.8rem] uppercase leading-[0.9] */
+.stepTitle {
+    font-family: var(--font-primary);
+    font-weight: 900;
+    letter-spacing: -0.06em;
+    line-height: 0.9;
+    font-size: 2.25rem;
+    /* text-4xl */
+    text-transform: uppercase;
+}
+
+@media (min-width: 768px) {
+    .stepTitle {
+        font-size: 2.8rem;
+    }
+}
+
+/* font-medium text-[15px] leading-snug mt-12 md:mt-0 */
+.stepBody {
+    font-family: var(--font-primary);
+    font-weight: 500;
+    font-size: 15px;
+    line-height: 1.375;
+    margin-top: 3rem;
+}
+
+@media (min-width: 768px) {
+    .stepBody {
+        margin-top: 0;
+    }
+}

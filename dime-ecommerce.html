@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dime - E-commerce Replica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Typography System */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f7f7;
+            color: #000;
+            -webkit-font-smoothing: antialiased;
+        }
+        .font-serif-elegant {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Hide scrollbar for smooth visual on detail view */
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Custom Swatch Slash for Out of Stock */
+        .swatch-slash::after {
+            content: '';
+            position: absolute;
+            top: -20%;
+            left: 50%;
+            width: 1.5px;
+            height: 140%;
+            background-color: #e5e5e5;
+            transform: rotate(45deg);
+        }
+
+        /* Accordion transition */
+        .accordion-content {
+            transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        .accordion-content.open {
+            max-height: 500px;
+            opacity: 1;
+        }
+        .accordion-icon {
+            transition: transform 0.3s ease;
+        }
+        .accordion-icon.open {
+            transform: rotate(180deg);
+        }
+        
+        /* Modal Transition */
+        #size-modal-panel {
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateX(100%);
+        }
+        #size-modal.open #size-modal-panel {
+            transform: translateX(0);
+        }
+        #size-modal-backdrop {
+            transition: opacity 0.4s ease;
+            opacity: 0;
+        }
+        #size-modal.open #size-modal-backdrop {
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- MAIN NAVBAR (Hides on down scroll) -->
+    <nav id="main-navbar" class="fixed w-full top-0 z-40 bg-[#f7f7f7] transition-transform duration-300 ease-in-out px-6 py-4 flex justify-between items-center text-[11px] font-medium tracking-wide">
+        <div class="flex gap-6">
+            <a href="#" class="hover:opacity-70 cursor-pointer" onclick="showCollection()">SHOP</a>
+            <a href="#" class="hover:opacity-70">LOOKBOOK</a>
+            <a href="#" class="hover:opacity-70">STORES</a>
+            <a href="#" class="hover:opacity-70">PROJECTS</a>
+        </div>
+        
+        <div class="absolute left-1/2 -translate-x-1/2 top-1/2 -translate-y-1/2 cursor-pointer" onclick="showCollection()">
+            <h1 class="font-serif-elegant text-4xl font-medium tracking-tight">Dime</h1>
+        </div>
+
+        <div class="flex gap-6">
+            <a href="#" class="hover:opacity-70">$USD (EN)</a>
+            <a href="#" class="hover:opacity-70">CART (1)</a>
+        </div>
+    </nav>
+
+    <!-- VIEW CONTAINER -->
+    <main class="w-full relative">
+
+        <!-- ============================================== -->
+        <!-- VIEW 1: COLLECTION LIST                        -->
+        <!-- ============================================== -->
+        <section id="collection-view" class="w-full pt-24 min-h-screen block">
+            
+            <!-- Collection Header -->
+            <div class="px-6 py-8">
+                <h2 class="font-serif-elegant text-7xl md:text-[6rem] leading-none mb-12">Shop All</h2>
+                <div class="flex gap-8 text-[11px] font-medium tracking-wide uppercase">
+                    <a href="#" class="hover:opacity-70">TOPS</a>
+                    <a href="#" class="hover:opacity-70">BOTTOMS</a>
+                    <a href="#" class="hover:opacity-70">ACCESSORIES</a>
+                </div>
+            </div>
+
+            <!-- Sticky Filter Bar -->
+            <div id="filter-bar" class="sticky top-0 z-30 bg-[#f7f7f7] border-y border-gray-200 px-6 py-3 flex justify-between items-center text-[12px]">
+                <button class="flex items-center gap-2 hover:opacity-70 font-medium">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/><circle cx="8" cy="6" r="2" fill="currentColor"/><circle cx="16" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="18" r="2" fill="currentColor"/></svg>
+                    Filters
+                </button>
+                
+                <span class="absolute left-1/2 -translate-x-1/2 font-medium">272 products</span>
+                
+                <div class="flex items-center gap-6">
+                    <!-- Grid Icons -->
+                    <div class="flex gap-3">
+                        <button class="opacity-100"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg></button>
+                        <button class="opacity-40 hover:opacity-100"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="2" width="5" height="5"/><rect x="9.5" y="2" width="5" height="5"/><rect x="17" y="2" width="5" height="5"/><rect x="2" y="9.5" width="5" height="5"/><rect x="9.5" y="9.5" width="5" height="5"/><rect x="17" y="9.5" width="5" height="5"/><rect x="2" y="17" width="5" height="5"/><rect x="9.5" y="17" width="5" height="5"/><rect x="17" y="17" width="5" height="5"/></svg></button>
+                    </div>
+                    <!-- View Toggle -->
+                    <div class="flex gap-2 font-medium">
+                        <button id="toggle-product" class="underline underline-offset-4 decoration-1">Product</button>
+                        <button id="toggle-model" class="text-gray-400 hover:text-black transition-colors">Model</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 border-b border-gray-200" id="product-grid">
+                <!-- Products injected via JS -->
+            </div>
+        </section>
+
+
+        <!-- ============================================== -->
+        <!-- VIEW 2: PRODUCT DETAIL                         -->
+        <!-- ============================================== -->
+        <section id="detail-view" class="w-full hidden relative bg-[#f7f7f7]">
+            <div class="flex flex-col lg:flex-row w-full">
+                
+                <!-- Left: Scrollable Images Stack -->
+                <div class="w-full lg:w-[68%] flex flex-col hide-scrollbar" id="detail-images-container">
+                    <img src="https://images.unsplash.com/photo-1544022613-e87ca75a784a?q=80&w=1500&auto=format&fit=crop" class="w-full h-screen object-cover object-center bg-[#f0f0f0]" alt="Detail 1">
+                    <img src="https://images.unsplash.com/photo-1544022613-e87ca75a784a?q=80&w=1500&auto=format&fit=crop" class="w-full h-screen object-cover object-center bg-[#f0f0f0] mt-1" alt="Detail 2">
+                </div>
+
+                <!-- Right: Sticky Info Panel -->
+                <div class="w-full lg:w-[32%] h-screen lg:sticky top-0 right-0 flex flex-col justify-between p-8 lg:p-12 lg:pb-8 border-l border-gray-200">
+                    
+                    <!-- Top Info Block -->
+                    <div>
+                        <div class="text-[11px] text-gray-500 mb-6 flex gap-2">
+                            <span class="cursor-pointer hover:text-black" onclick="showCollection()">Shop</span>
+                            <span>></span>
+                            <span>Holiday 25</span>
+                        </div>
+
+                        <h1 class="font-serif-elegant text-4xl lg:text-5xl mb-6">Quilted Ripstop Puffer</h1>
+                        
+                        <!-- Color Swatches -->
+                        <div class="mb-8">
+                            <span class="text-[12px] block mb-3">Honey</span>
+                            <div class="flex gap-2">
+                                <!-- Out of stock swatch (Black) -->
+                                <button class="w-8 h-8 rounded-sm relative swatch-slash border border-gray-300 bg-[#2d2c2b] overflow-hidden"></button>
+                                <!-- Selected Swatch (Honey) -->
+                                <button class="w-8 h-8 rounded-sm border-[1.5px] border-black p-[2px]">
+                                    <div class="w-full h-full bg-[#b5905d] rounded-sm"></div>
+                                </button>
+                                <!-- Available Swatch (Teal) -->
+                                <button class="w-8 h-8 rounded-sm border border-transparent hover:border-gray-300">
+                                    <div class="w-full h-full bg-[#3b5b63] rounded-sm"></div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Add to Cart / Select Size -->
+                        <div class="flex gap-3 mb-3">
+                            <button onclick="toggleSizeModal(true)" class="flex-1 border border-black h-[46px] flex justify-between items-center px-4 text-[13px] hover:bg-black hover:text-white transition-colors">
+                                <span>Select a size</span>
+                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                            </button>
+                            <button class="bg-black text-white px-8 h-[46px] text-[13px] font-medium flex gap-6 items-center hover:bg-gray-800 transition-colors">
+                                <span>ADD TO CART</span>
+                                <span>$199</span>
+                            </button>
+                        </div>
+                        <p class="text-[11px]">You get free shipping on this item.</p>
+                    </div>
+
+                    <!-- Bottom Details & Accordions -->
+                    <div class="mt-12 lg:mt-0 w-full">
+                        <p class="text-[12px] mb-8">Model is 6'3" and wears size Large</p>
+                        
+                        <div class="border-t border-black w-full text-[13px]">
+                            <!-- Accordion 1 -->
+                            <div class="border-b border-black">
+                                <button class="w-full py-4 flex justify-between items-center text-left" onclick="toggleAccordion(this)">
+                                    <span class="font-medium">Features & Details</span>
+                                    <svg class="accordion-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                                </button>
+                                <div class="accordion-content">
+                                    <p class="pb-4 text-gray-600 leading-relaxed text-[12px]">100% Nylon Ripstop exterior. Custom wave quilting. Premium synthetic down insulation. Hidden zip pockets.</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Accordion 2 -->
+                            <div class="border-b border-black">
+                                <button class="w-full py-4 flex justify-between items-center text-left" onclick="toggleAccordion(this)">
+                                    <span class="font-medium">Size & Fit</span>
+                                    <svg class="accordion-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                                </button>
+                                <div class="accordion-content">
+                                    <p class="pb-4 text-gray-600 leading-relaxed text-[12px]">Relaxed fit. We recommend taking your normal size. For a more fitted look, size down.</p>
+                                </div>
+                            </div>
+
+                            <!-- Accordion 3 -->
+                            <div class="border-b border-black">
+                                <button class="w-full py-4 flex justify-between items-center text-left" onclick="toggleAccordion(this)">
+                                    <span class="font-medium">Product Care</span>
+                                    <svg class="accordion-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                                </button>
+                                <div class="accordion-content">
+                                    <p class="pb-4 text-gray-600 leading-relaxed text-[12px]">Machine wash cold with like colors. Tumble dry low or hang to dry. Do not iron.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ============================================== -->
+    <!-- SIZE SLIDE-OUT MODAL                           -->
+    <!-- ============================================== -->
+    <div id="size-modal" class="fixed inset-0 z-50 pointer-events-none">
+        <!-- Backdrop -->
+        <div id="size-modal-backdrop" class="absolute inset-0 bg-black/40 backdrop-blur-sm" onclick="toggleSizeModal(false)"></div>
+        
+        <!-- Sliding Panel -->
+        <div id="size-modal-panel" class="absolute right-0 top-0 h-full w-full max-w-[450px] bg-[#f7f7f7] shadow-2xl flex flex-col pointer-events-auto">
+            
+            <!-- Modal Header -->
+            <div class="px-6 py-6 border-b border-gray-200 flex justify-between items-center">
+                <h2 class="text-[14px] font-medium">Select a size</h2>
+                <button onclick="toggleSizeModal(false)" class="p-2 -mr-2 hover:opacity-50">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- Size List -->
+            <div class="flex-1 overflow-y-auto">
+                <ul class="text-[13px]">
+                    <li class="px-6 py-5 border-b border-gray-200 flex justify-between items-center cursor-pointer hover:bg-gray-100 transition-colors">
+                        <span>XXsmall</span>
+                        <span class="text-gray-500">Only a few left</span>
+                    </li>
+                    <li class="px-6 py-5 border-b border-gray-200 flex justify-between items-center cursor-not-allowed">
+                        <span class="text-gray-400 line-through decoration-gray-400">Xsmall</span>
+                        <span class="text-gray-400">Sold out</span>
+                    </li>
+                    <li class="px-6 py-5 border-b border-gray-200 flex justify-between items-center cursor-not-allowed">
+                        <span class="text-gray-400 line-through decoration-gray-400">Small</span>
+                        <span class="text-gray-400">Sold out</span>
+                    </li>
+                    <li class="px-6 py-5 border-b border-gray-200 flex justify-between items-center cursor-not-allowed">
+                        <span class="text-gray-400 line-through decoration-gray-400">Medium</span>
+                        <span class="text-gray-400">Sold out</span>
+                    </li>
+                    <li class="px-6 py-5 border-b border-gray-200 flex justify-between items-center cursor-not-allowed">
+                        <span class="text-gray-400 line-through decoration-gray-400">Large</span>
+                        <span class="text-gray-400">Sold out</span>
+                    </li>
+                    <li class="px-6 py-5 border-b border-gray-200 flex justify-between items-center cursor-pointer hover:bg-gray-100 transition-colors">
+                        <span>Xlarge</span>
+                        <span class="text-gray-500">Only a few left</span>
+                    </li>
+                    <li class="px-6 py-5 border-b border-gray-200 flex justify-between items-center cursor-not-allowed">
+                        <span class="text-gray-400 line-through decoration-gray-400">XXlarge</span>
+                        <span class="text-gray-400">Sold out</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="px-6 py-6 border-t border-gray-200 flex justify-between items-center text-[12px]">
+                <span class="text-gray-600">Model is 6'3" and wears size Large</span>
+                <button class="underline underline-offset-4 hover:opacity-70 font-medium">Size Guide</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ============================================== -->
+    <!-- JAVASCRIPT LOGIC                               -->
+    <!-- ============================================== -->
+    <script>
+        // 1. DATA: Dummy Products Array
+        const products =[
+            { 
+                id: 1, name: "QUILTED RIPSTOP PUFFER", price: "$199 USD", badge: "A FEW LEFT", 
+                imgProduct: "https://images.unsplash.com/photo-1544022613-e87ca75a784a?q=80&w=600&auto=format&fit=crop", 
+                imgModel: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=600&auto=format&fit=crop"
+            },
+            { 
+                id: 2, name: "QUILTED RIPSTOP PUFFER", price: "$199 USD", badge: null, 
+                imgProduct: "https://images.unsplash.com/photo-1551028719-00167b16eac5?q=80&w=600&auto=format&fit=crop", 
+                imgModel: "https://images.unsplash.com/photo-1520975954732-57dd22299614?q=80&w=600&auto=format&fit=crop"
+            },
+            { 
+                id: 3, name: "PLEATED PUFFER", price: "$287 USD", badge: "A FEW LEFT", 
+                imgProduct: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?q=80&w=600&auto=format&fit=crop", 
+                imgModel: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=600&auto=format&fit=crop"
+            },
+            { 
+                id: 4, name: "PLEATED PUFFER", price: "$287 USD", badge: null, 
+                imgProduct: "https://images.unsplash.com/photo-1559551409-dadc959f76b8?q=80&w=600&auto=format&fit=crop", 
+                imgModel: "https://images.unsplash.com/photo-1506152983158-b4a74a01c721?q=80&w=600&auto=format&fit=crop"
+            },
+            { 
+                id: 5, name: "CURSIVE HOODIE", price: "$113 USD", badge: null, 
+                imgProduct: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=600&auto=format&fit=crop", 
+                imgModel: "https://images.unsplash.com/photo-1513094735237-8f2714d57c13?q=80&w=600&auto=format&fit=crop"
+            },
+            { 
+                id: 6, name: "CURSIVE HOODIE", price: "$113 USD", badge: "SOLD OUT", 
+                imgProduct: "https://images.unsplash.com/photo-1572495641004-28421ae52e52?q=80&w=600&auto=format&fit=crop", 
+                imgModel: "https://images.unsplash.com/photo-1529139574466-a303027c1d8b?q=80&w=600&auto=format&fit=crop"
+            },
+            { 
+                id: 7, name: "POSTER HOODIE", price: "$113 USD", badge: null, 
+                imgProduct: "https://images.unsplash.com/photo-1509942774463-acf339cf87d5?q=80&w=600&auto=format&fit=crop", 
+                imgModel: "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=600&auto=format&fit=crop"
+            },
+            { 
+                id: 8, name: "CURSIVE HOODIE", price: "$113 USD", badge: null, 
+                imgProduct: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?q=80&w=600&auto=format&fit=crop", 
+                imgModel: "https://images.unsplash.com/photo-1513094735237-8f2714d57c13?q=80&w=600&auto=format&fit=crop"
+            }
+        ];
+
+        let currentViewMode = 'product'; // 'product' or 'model'
+
+        // 2. RENDER GRID
+        function renderGrid() {
+            const grid = document.getElementById('product-grid');
+            grid.innerHTML = '';
+            
+            products.forEach(p => {
+                const imgSource = currentViewMode === 'product' ? p.imgProduct : p.imgModel;
+                
+                // Construct the Badge HTML if exists
+                let badgeHTML = '';
+                if (p.badge) {
+                    badgeHTML = `<div class="absolute top-3 left-3 bg-white px-2 py-1 text-[10px] font-medium tracking-wide z-10">${p.badge}</div>`;
+                }
+
+                const cardHTML = `
+                    <div class="group border-r border-b border-gray-200 cursor-pointer flex flex-col" onclick="showDetail()">
+                        <div class="relative bg-[#f4f4f4] aspect-[4/5] overflow-hidden">
+                            ${badgeHTML}
+                            <img src="${imgSource}" class="w-full h-full object-cover mix-blend-multiply group-hover:scale-105 transition-transform duration-700 ease-out" alt="${p.name}">
+                        </div>
+                        <div class="p-4 text-[11px] leading-tight flex-1 flex flex-col justify-end bg-white">
+                            <p class="font-medium mb-1">${p.name}</p>
+                            <p class="text-gray-600">${p.price}</p>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += cardHTML;
+            });
+        }
+
+        // 3. PRODUCT / MODEL TOGGLE LOGIC
+        const btnProduct = document.getElementById('toggle-product');
+        const btnModel = document.getElementById('toggle-model');
+
+        btnProduct.addEventListener('click', () => {
+            currentViewMode = 'product';
+            btnProduct.className = 'underline underline-offset-4 decoration-1 text-black';
+            btnModel.className = 'text-gray-400 hover:text-black transition-colors';
+            renderGrid();
+        });
+
+        btnModel.addEventListener('click', () => {
+            currentViewMode = 'model';
+            btnModel.className = 'underline underline-offset-4 decoration-1 text-black';
+            btnProduct.className = 'text-gray-400 hover:text-black transition-colors';
+            renderGrid();
+        });
+
+
+        // 4. VIEW NAVIGATION (Collection <-> Detail)
+        function showDetail() {
+            document.getElementById('collection-view').classList.add('hidden');
+            document.getElementById('detail-view').classList.remove('hidden');
+            document.getElementById('detail-view').classList.add('flex');
+            window.scrollTo(0, 0); // Reset scroll
+        }
+
+        function showCollection() {
+            document.getElementById('detail-view').classList.add('hidden');
+            document.getElementById('detail-view').classList.remove('flex');
+            document.getElementById('collection-view').classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        
+        // 5. NAVBAR SCROLL TRANSITION
+        let lastScrollY = window.scrollY;
+        const navbar = document.getElementById('main-navbar');
+
+        window.addEventListener('scroll', () => {
+            // Only hide the navbar if we are on the collection view to let the filter bar stick
+            if(document.getElementById('collection-view').classList.contains('hidden')) return;
+
+            if (window.scrollY > 80) {
+                if (window.scrollY > lastScrollY) {
+                    // Scrolling down - hide main nav
+                    navbar.style.transform = 'translateY(-100%)';
+                } else {
+                    // Scrolling up - show main nav
+                    navbar.style.transform = 'translateY(0)';
+                }
+            } else {
+                navbar.style.transform = 'translateY(0)';
+            }
+            lastScrollY = window.scrollY;
+        });
+
+
+        // 6. DETAIL VIEW ACCORDIONS
+        function toggleAccordion(btn) {
+            const content = btn.nextElementSibling;
+            const icon = btn.querySelector('.accordion-icon');
+            
+            content.classList.toggle('open');
+            icon.classList.toggle('open');
+        }
+
+
+        // 7. SIZE SELECT MODAL LOGIC
+        function toggleSizeModal(show) {
+            const modal = document.getElementById('size-modal');
+            if(show) {
+                modal.classList.add('open');
+                // Lock body scroll
+                document.body.style.overflow = 'hidden';
+            } else {
+                modal.classList.remove('open');
+                // Restore body scroll
+                document.body.style.overflow = '';
+            }
+        }
+
+        // Initialize grid on load
+        renderGrid();
+    </script>
+</body>
+</html>

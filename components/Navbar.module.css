@@ -1,0 +1,534 @@
+/* ===================== HEADER ===================== */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: var(--z-nav);
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform: translateZ(0);
+}
+
+/* ===================== TOP BAR ===================== */
+.topBar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 1rem;
+    height: 28px;
+    position: relative;
+    background: #fff;
+    max-height: 28px;
+    overflow: hidden;
+    opacity: 1;
+    transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 0.2s ease-out;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform: translateZ(0);
+}
+
+.topBarCollapsed {
+    max-height: 0;
+    opacity: 0;
+}
+
+.topBarText {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 2px;
+}
+
+.topBarContent {
+    transition: opacity 0.5s ease-in-out;
+}
+
+.fadeIn {
+    opacity: 1;
+}
+
+.fadeOut {
+    opacity: 0;
+}
+
+.topBarLink {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    color: inherit;
+    cursor: pointer;
+}
+
+.topBarLink:hover {
+    opacity: 0.7;
+}
+
+.topBarRight {
+    position: absolute;
+    right: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.topBarDivider {
+    width: 2rem;
+    height: 1px;
+    background: #000;
+}
+
+/* ===================== MAIN NAV ===================== */
+.nav {
+    width: 100%;
+    height: 4.5rem;
+    padding: 0 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+}
+
+/* Left + Right share the same base */
+.navLeft,
+.navRight {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex: 1;
+}
+
+.navRight {
+    justify-content: flex-end;
+}
+
+.navLink {
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #000;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px 0; /* Added vertical padding for underline space */
+    transition: color 0.2s; /* Changed from opacity to color */
+    font-family: var(--font-primary);
+    position: relative;
+}
+
+.navLink::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    transform: scaleX(0) translateZ(0);
+    height: 1px;
+    bottom: 0;
+    left: 0;
+    background-color: #000;
+    transform-origin: 100% 50%;
+    transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.navLink:hover {
+    opacity: 1; /* Removed opacity fade */
+}
+
+.navLink:hover::after {
+    transform: scaleX(1) translateZ(0);
+    transform-origin: 0% 50%;
+}
+
+/* ===================== MEGA MENU ===================== */
+.shopLinkWrapper {
+    height: 4.5rem;
+    display: flex;
+    align-items: center;
+}
+
+/* Keep underline active when shop menu is open */
+.shopLinkWrapper:hover .navLink::after {
+    transform: scaleX(1) translateZ(0);
+    transform-origin: 0% 50%;
+}
+
+.megaMenuOverlay {
+    position: fixed;
+    top: calc(28px + 4.5rem); /* Top bar + Nav height */
+    left: 0;
+    width: 100vw;
+    height: calc(100vh - 28px - 4.5rem);
+    background: rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+    z-index: -1;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform: translateZ(0);
+}
+
+/* Adjust top when top bar is collapsed */
+.header:has(.topBarCollapsed) .megaMenuOverlay {
+    top: 4.5rem;
+    height: calc(100vh - 4.5rem);
+}
+
+.megaMenuOverlayOpen {
+    opacity: 1;
+    visibility: visible;
+}
+
+.megaMenu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #fff;
+    visibility: hidden;
+    /* Top down reveal using clip-path */
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 0.5s cubic-bezier(0.25, 1, 0.5, 1), visibility 0.5s;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform: translateZ(0);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.megaMenuOpen {
+    visibility: visible;
+    clip-path: inset(0 0 0 0);
+}
+
+.megaMenuInner {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 3rem 1rem 4rem;
+    display: flex;
+    gap: 4rem;
+}
+
+.megaMenuColumn {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 150px;
+}
+
+/* First column (Shop All, etc) */
+.megaMenuColumn:first-child {
+    min-width: 250px;
+    gap: 1rem;
+}
+
+.megaMenuTitle {
+    font-family: var(--font-primary);
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #000;
+    margin: 0;
+    cursor: pointer;
+    position: relative;
+    width: fit-content;
+}
+
+.megaMenuTitle::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    transform: scaleX(0);
+    height: 1px;
+    bottom: 0;
+    left: 0;
+    background-color: #000;
+    transform-origin: 100% 50%;
+    transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.megaMenuTitle:hover {
+    opacity: 1;
+}
+
+.megaMenuTitle:hover::after {
+    transform: scaleX(1);
+    transform-origin: 0% 50%;
+}
+
+.megaMenuSubtitle {
+    font-family: var(--font-primary);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #000;
+    margin: 0 0 0.5rem 0;
+}
+
+.megaMenuLink {
+    font-family: var(--font-primary);
+    font-size: 13px;
+    color: #000;
+    text-decoration: none;
+    position: relative;
+    width: fit-content;
+}
+
+.megaMenuLink::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    transform: scaleX(0);
+    height: 1px;
+    bottom: 0;
+    left: 0;
+    background-color: #000;
+    transform-origin: 100% 50%;
+    transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.megaMenuLink:hover {
+    opacity: 1;
+}
+
+.megaMenuLink:hover::after {
+    transform: scaleX(1);
+    transform-origin: 0% 50%;
+}
+
+/* ===================== LOGO ===================== */
+.navCenter {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.logo {
+    display: flex;
+    align-items: baseline;
+    cursor: pointer;
+    text-decoration: none;
+    color: #000;
+    font-family: 'Times New Roman', Times, serif;
+    line-height: 1;
+    letter-spacing: -0.04em;
+}
+
+.logoImage {
+    height: 48px;
+    width: auto;
+    display: block;
+    transition: transform 0.2s ease;
+}
+
+.logoImage:hover {
+    transform: scale(1.02);
+}
+
+/* ===================== SEARCH ===================== */
+.searchWrapper {
+    position: relative;
+}
+
+.searchInput {
+    width: 8rem;
+    border: none;
+    border-bottom: 1.5px solid #000;
+    padding-bottom: 4px;
+    background: transparent;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #000;
+    font-family: var(--font-primary);
+    outline: none;
+}
+
+.searchInput::placeholder {
+    color: #000;
+    opacity: 1;
+}
+
+/* ===================== CART BUTTON ===================== */
+.cartBtn {
+    border: 1.5px solid #000;
+    width: 1.5rem;
+    height: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: var(--font-primary);
+    background: transparent;
+    color: #000;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+    padding: 0;
+}
+
+.cartBtn:hover {
+    background: #000;
+    color: #fff;
+}
+
+/* ===================== MOBILE ===================== */
+@media (max-width: 768px) {
+    .navLeft {
+        display: none;
+    }
+
+    .searchWrapper,
+    .navRight>button:not(.cartBtn) {
+        display: none;
+    }
+
+    .topBarRight {
+        display: none;
+    }
+}
+
+/* ===================== HAMBURGER ===================== */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform: translateZ(0);
+    padding: 4px;
+    z-index: 10;
+}
+.hamburgerLine {
+    display: block;
+    width: 22px;
+    height: 1.5px;
+    background: #000;
+    transition: transform 0.3s ease, opacity 0.2s ease;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    transform: translateZ(0);
+}
+.hamburgerLineOpen1 {
+    transform: translateY(6.5px) rotate(45deg) translateZ(0);
+}
+
+.hamburgerLineOpen2 {
+    opacity: 0;
+}
+
+.hamburgerLineOpen3 {
+    transform: translateY(-6.5px) rotate(-45deg) translateZ(0);
+}
+
+@media (max-width: 768px) {
+    .hamburger {
+        display: flex;
+    }
+}
+
+/* ===================== MOBILE DRAWER ===================== */
+.mobileDrawer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    max-width: 320px;
+    height: 100dvh;
+    background: #fff;
+    z-index: 200;
+    transform: translateX(-100%) translateZ(0);
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    display: flex;
+    flex-direction: column;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.mobileDrawerOpen {
+    transform: translateX(0) translateZ(0);
+}
+
+.mobileDrawerInner {
+    padding: 6rem 2rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.mobileLink {
+    font-family: var(--font-primary);
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    color: #000;
+    text-decoration: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 1rem 0;
+    display: block;
+    text-align: left;
+    border-bottom: 1px solid #f0f0f0;
+    transition: opacity 0.2s;
+}
+
+.mobileLink:hover {
+    opacity: 0.6;
+}
+
+.mobileDivider {
+    height: 1.5rem;
+}
+
+.mobileFootLinks {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #6b7280;
+    padding-top: 0.5rem;
+}
+
+/* ===================== OVERLAY ===================== */
+.mobileOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 199;
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+}
+
+@media (min-width: 769px) {
+
+    .mobileDrawer,
+    .mobileOverlay {
+        display: none;
+    }
+}
