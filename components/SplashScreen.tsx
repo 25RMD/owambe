@@ -5,7 +5,7 @@ import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion } from 'framer-motion';
 import gsap from 'gsap';
 import styles from './SplashScreen.module.css';
-import { getHeroReadyTarget, HERO_VIDEO_READY_EVENT, SPLASH_MAX_WAIT_MS, type HeroVideoReadyDetail } from '@/utils/assetReadiness';
+import { getHeroReadyTarget, subscribeHeroReadiness, SPLASH_MAX_WAIT_MS } from '@/utils/assetReadiness';
 
 export default function SplashScreen() {
     const [pct, setPct] = useState(0);
@@ -53,21 +53,18 @@ export default function SplashScreen() {
         }
 
         const shouldWaitForHero = pathname === '/';
-        const readyHeroVideos = new Set<number>();
         const heroReadyTarget = shouldWaitForHero ? getHeroReadyTarget(window.innerWidth) : 0;
         const weights = shouldWaitForHero
             ? { document: 20, fonts: 20, hero: 60 }
             : { document: 50, fonts: 50, hero: 0 };
         let documentReady = document.readyState === 'complete';
         let fontsReady = !('fonts' in document) || document.fonts.status === 'loaded';
+        let readyHeroCount = 0;
         let startedReveal = false;
         const timeouts: number[] = [];
 
         const startRevealSequence = () => {
-            if (startedReveal) {
-                return;
-            }
-
+            if (startedReveal) return;
             startedReveal = true;
             sessionStorage.setItem('owambeSplashScreenShown', 'true');
             setPctTarget(100);
@@ -77,22 +74,20 @@ export default function SplashScreen() {
                 setCurtainsOpen(true);
                 setPctFaded(true);
             }, 2400));
-            // 2400ms start + 1200ms curtain duration + 400ms buffer = 4000ms
+            // 2400ms start + 1200ms curtain duration + 400ms buffer
             timeouts.push(window.setTimeout(() => setHidden(true), 4000));
         };
 
         const updateProgress = () => {
             const heroProgress = heroReadyTarget === 0
                 ? 1
-                : Math.min(readyHeroVideos.size / heroReadyTarget, 1);
+                : Math.min(readyHeroCount / heroReadyTarget, 1);
             const nextPct = Math.round(
                 (documentReady ? weights.document : 0) +
                 (fontsReady ? weights.fonts : 0) +
                 (heroProgress * weights.hero)
             );
-
             setPctTarget((prev) => (nextPct > prev ? nextPct : prev));
-
             if (documentReady && fontsReady && heroProgress >= 1) {
                 startRevealSequence();
             }
@@ -103,14 +98,14 @@ export default function SplashScreen() {
             updateProgress();
         };
 
-        const handleHeroVideoReady = (event: Event) => {
-            const customEvent = event as CustomEvent<HeroVideoReadyDetail>;
-            readyHeroVideos.add(customEvent.detail.index);
+        // subscribeHeroReadiness calls cb immediately with current count,
+        // so events fired before this effect ran are not lost.
+        const unsubscribeHero = subscribeHeroReadiness((count) => {
+            readyHeroCount = count;
             updateProgress();
-        };
+        });
 
         document.addEventListener('readystatechange', handleReadyStateChange);
-        window.addEventListener(HERO_VIDEO_READY_EVENT, handleHeroVideoReady as EventListener);
 
         if (!fontsReady && 'fonts' in document) {
             document.fonts.ready.then(() => {
@@ -123,13 +118,11 @@ export default function SplashScreen() {
         const maxWaitTimeout = window.setTimeout(startRevealSequence, SPLASH_MAX_WAIT_MS);
 
         return () => {
-            if (hideTimeout !== null) {
-                window.clearTimeout(hideTimeout);
-            }
+            if (hideTimeout !== null) window.clearTimeout(hideTimeout);
             window.clearTimeout(maxWaitTimeout);
-            timeouts.forEach((timeout) => window.clearTimeout(timeout));
+            timeouts.forEach(window.clearTimeout);
             document.removeEventListener('readystatechange', handleReadyStateChange);
-            window.removeEventListener(HERO_VIDEO_READY_EVENT, handleHeroVideoReady as EventListener);
+            unsubscribeHero();
         };
     }, [pathname]);
 
